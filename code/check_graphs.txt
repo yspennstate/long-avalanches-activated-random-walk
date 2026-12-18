@@ -1,0 +1,8 @@
+Connected labeled graphs by (vertices, nullity)
+{(2, 2): 1, (3, 1): 1, (3, 2): 3, (4, 1): 19, (4, 2): 19, (5, 1): 533, (5, 2): 195}
+path 3 states 44 drive lists 39 B_N 1493
+complete 3 states 44 drive lists 39 B_N 1659
+path 4 states 194 drive lists 340 B_N 10174
+complete 4 states 194 drive lists 340 B_N 282979/18
+K2,2 signed transitions 470
+K2,2 states 194 drive lists 340 B_N 40084/3

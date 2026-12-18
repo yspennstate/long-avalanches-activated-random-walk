@@ -1,0 +1,1573 @@
+\documentclass[11pt]{amsart}
+
+\newcommand{\AUTHORNAME}{Yitzchak Shmalo}
+\newcommand{\AFFILIATION}{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\newcommand{\AUTHOREMAIL}{yitzchak.shmalo@gmail.com}
+\newcommand{\FUNDING}{The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).}
+\newcommand{\ACKNOWLEDGMENTS}{}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=1.08in,right=1.08in,top=1.07in,bottom=1.08in,headheight=14pt]{geometry}
+
+\usepackage{pict2e,color}
+\definecolor{lake}{rgb}{0.00,0.30,0.46}
+\definecolor{brick}{rgb}{0.67,0.21,0.03}
+\definecolor{sky}{rgb}{0.85,0.93,0.97}
+\definecolor{grayink}{rgb}{0.31,0.36,0.40}
+\newcommand{\cpt}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\cpl}[3]{\put(#1,#2){\makebox(0,0)[l]{#3}}}
+\newcommand{\ptact}[3]{\put(#1,#2){{\color{lake}\circle*{16}}}\cpt{#1}{#2}{\color{white}#3}}
+\newcommand{\ptemp}[2]{\put(#1,#2){{\color{white}\circle*{16}}}\put(#1,#2){\circle{16}}}
+\newcommand{\ptslp}[2]{\put(#1,#2){{\color{brick}\circle*{16}}}\cpt{#1}{#2}{\color{white}S}}
+
+\usepackage[colorlinks=true,linkcolor=lake,citecolor=lake,urlcolor=lake]{hyperref}
+\hypersetup{pdftitle={Long avalanches and Gaussian fluctuations in activated random walk},pdfauthor={Yitzchak Shmalo}}
+\setlength{\emergencystretch}{1.55em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\err}{\varepsilon_N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rc}{\rho_{\mathrm c}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+
+\begin{document}
+\title[Long avalanches in activated random walk]{Long avalanches and Gaussian fluctuations\\ in activated random walk}
+\author{\AUTHORNAME}
+\address{\AFFILIATION}
+\email{\AUTHOREMAIL}
+\date{December 2026}
+\keywords{Activated random walk, abelian networks, avalanches, stabilization, random stopping, odometer}
+
+\begin{abstract}
+Consider activated random walk on a connected simple graph with
+$N$ vertices. Suppose that at some mass one all-active placement
+has expected stabilization work at least $\exp(aN)$, where work
+counts jumps. We prove an exponential law for the total work
+from every all-active placement. The terminal state loses memory
+of the placement. Conditional on a long run, the centered
+departure counts, normalized by the square root of the observed
+work per vertex, admit a Gaussian approximation with covariance
+determined by the walk alone. For a sequence of additions the
+indicators of long avalanches are close in total variation to
+independent Bernoulli variables, jointly with the last state.
+The next site and the stopping time can depend on threshold
+comparisons of earlier work and spatial fluctuations. Two
+examples show how information about a vacancy can invalidate
+the approximation. For mixed starts the estimates are additive
+on the event of a long run.
+\end{abstract}
+
+\maketitle
+
+\section{Results}\label{intro}
+
+A single particle added to a stable configuration can fall
+asleep at once or set off a long sequence of jumps. Even when
+an avalanche is long, its duration in jumps and the pattern of its
+departures are formed from the same random instructions. We ask
+which aspects of a long avalanche can be predicted from earlier
+ones, how much information about the initial placement survives,
+and what spatial fluctuations remain after the total number of
+jumps is known.
+
+\subsection{Work and the terminal state}\label{model}
+
+Let $V$ be the vertex set of a finite connected undirected simple graph,
+$N=|V|\ge2$, and $P$ its simple random walk matrix, with departure
+vertices indexing rows. Fix a sleep rate $\lambda\in(0,\infty)$.
+Each active particle jumps at rate one according to $P$ and attempts
+sleep at rate $\lambda$. Sleep succeeds only when the particle is
+alone. Arrival wakes a sleeper. Work counts jumps. All results concern
+the closed graph, except in the discussion of a sufficient density
+estimate at the end.
+
+For an initial state $\eta$ of mass $1\le n\le N$, let $T$ be the work
+to stabilization, $u$ its vector of departure counts and $s$ the stable
+configuration. The distribution is well defined. From any state one
+can first move excess particles along occupied paths into vacancies
+and then put all remaining active particles to sleep, with positive
+probability. Finiteness of the state space gives finite mean work.
+Set
+\[
+ B_n=\max_{b\text{ all active},\,|b|=n}\E_b T,\qquad
+ q_\eta=\frac{\E_\eta T}{B_n},\qquad K=N^{12}.
+\]
+Let $\nu_n$ be the terminal law from any one maximizer in this
+definition, chosen once and for all. Our hypothesis at mass $n$ is
+\begin{equation}\label{slow}
+                     B_n\ge \exp(aN)
+                 \quad\text{for a fixed }a>0 .
+\end{equation}
+The graph and $n$ may vary with $N$. The general graph bounds
+hold for all sufficiently large $N$ with constants depending
+at most on $a,\lambda$.
+We write $\err$ for an upper bound $\exp(-cN)$ with $c>0$ allowed
+to decrease at successive occurrences.
+
+The endpoint question on tori is Conjecture~24 in
+Levine and Silvestri~\cite[Section~7]{LS}. They discuss the
+case of small sleep rate using an earlier slow-phase result.
+Our starting point is the exponential work law, endpoint estimates
+and one-drive mixture on tori in the author's December
+manuscript~\cite[Sections~5 and~7]{draft}. We give the arguments
+needed here directly. On a general graph the only large-scale
+input is \eqref{slow}. The torus application in
+Section~\ref{sec:torus} distinguishes the ranges where this
+input is known from those where we invoke a separate hypothesis.
+
+\begin{theorem}[Work and endpoint]\label{surv}
+Under \eqref{slow}, $0\le q_\eta\le1$ for every initial state, and
+for every all-active placement $b$,
+\[
+ B_n-N^4\le \E_b T\le B_n,\qquad
+ \|\law_b(s)-\nu_n\|_{\TV}\le\err .
+\]
+Uniformly over arbitrary initial states of mass $n$, including
+sleepers, integer $t\ge K$ and terminal events $A$,
+\begin{equation}\label{jointtail}
+ \left|\PP_\eta(T\ge t,\ s\in A)
+               -q_\eta e^{-t/B_n}\nu_n(A)\right|\le\err .
+\end{equation}
+In particular $\PP_\eta(T\ge K)=q_\eta+O(\err)$. If this
+probability is bounded below, the conditional work divided by $B_n$
+is asymptotically exponential of mean one, independently of $s$.
+\end{theorem}
+
+Here and below $\|\cdot\|_{\TV}$ denotes the supremum of differences
+on events. The additive form of \eqref{jointtail} is important
+when long runs have very small probability.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,74)
+\footnotesize
+{\color{grayink}\linethickness{.75pt}
+\put(23,38){\line(1,0){72}}\put(155,38){\line(1,0){72}}\put(287,38){\line(1,0){72}}}
+\cpt{59}{64}{\textnormal{Initial state}}
+\cpt{191}{64}{\textnormal{After one jump}}
+\cpt{323}{64}{\textnormal{Stable state}}
+\ptact{23}{38}{2}\ptemp{59}{38}\ptemp{95}{38}
+\ptact{155}{38}{1}\ptact{191}{38}{1}\ptemp{227}{38}
+\ptslp{287}{38}\ptemp{323}{38}\ptslp{359}{38}
+{\color{lake}\put(111,38){\vector(1,0){27}}\put(243,38){\vector(1,0){27}}}
+\cpt{59}{12}{$u=(0,0,0)$}
+\cpt{191}{12}{$u=(1,0,0)$}
+\cpt{323}{12}{$u=(1,1,0)$}
+\end{picture}
+\caption{Two jumps on a three-vertex path. Blue disks give active counts, open disks are vacant and S denotes a sleeper. After the second jump both particles sleep. Here $T=2$, $\pi=(1/4,1/2,1/4)^{\mathrm{T}}$ and $u-\pi T=(1/2,0,-1/2)^{\mathrm{T}}$.}\label{fig:path}
+\end{figure}
+
+\subsection{Departure fluctuations}\label{spatial}
+Use column vectors, and let $\pi$ be the invariant probability vector
+of $P$. Put
+\[
+ G=(I-P^{\mathrm{T}}+\pi\one^{\mathrm{T}})^{-1}
+      -\pi\one^{\mathrm{T}},\qquad
+ \Sigma=N G\big[\diag(\pi)-P^{\mathrm{T}}\diag(\pi)P\big]G^{\mathrm{T}}.
+\]
+In particular, on a regular graph, $\pi=\one/N$ and
+$\Sigma=(I+P)(I-P)^\dagger$, where the dagger denotes the
+Moore--Penrose inverse. The zero eigenvalue at the alternating
+mode of a bipartite regular graph follows from the eigenvalue $-1$ of $P$. Write
+\[
+       X_n=\sqrt{N/B_n}\,(u-\pi T).
+\]
+Use tests $f(t,x,s)$ bounded by one in absolute value and
+$1$-Lipschitz in $(t,x)$ for distance $|t-t'|+\|x-x'\|_2$, for each
+fixed $s$. There is no regularity condition on the terminal state.
+
+\begin{theorem}[Spatial fluctuations]\label{gauss}
+Assume \eqref{slow}. Let $E,Z,S$ be independent with respective
+laws $\Exp(1),\N(0,\Sigma),\nu_n$. For all the above tests and
+every initial state of mass $n$,
+\begin{equation}\label{gtest}
+ \left|\E_\eta\big[\one_{\{T\ge K\}} f(T/B_n,X_n,s)\big]
+   -q_\eta\E f(E,\sqrt E\,Z,S)\right|\le\err .
+\end{equation}
+The same bound holds with $\sqrt{N/T}\,(u-\pi T)$ on the event
+$T\ge K$ and $Z$ in place of $\sqrt E\,Z$.
+\end{theorem}
+
+For example, on the cycle, let $v$ be a unit real Fourier vector
+of frequency one. On long runs from an all-active start the variable
+\[
+   \tan(\pi/N)\,\sqrt{N/T}\,\langle v,u\rangle
+\]
+is asymptotically standard normal. This follows from the eigenvalue
+$\cos(2\pi/N)$ of $P$. The joint estimate in Theorem~\ref{gauss}
+compares the entire $N$-dimensional vector to a Gaussian vector of
+the same dimension. It does not give total variation convergence
+of lattice variables to continuous laws.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,96)
+\footnotesize
+{\color{grayink}\cpl{10}{87}{\textnormal{Frequency}}\cpt{178}{87}{\textnormal{Variance}}\cpt{333}{87}{\textnormal{Exact value}}}
+\cpt{28}{68}{$1$}\cpt{28}{50}{$2$}\cpt{28}{32}{$3$}\cpt{28}{14}{$4$}
+{\color{lake}
+\put(75,64){\rule{209.823pt}{8pt}}
+\put(75,46){\rule{36pt}{8pt}}
+\put(75,28){\rule{6.177pt}{8pt}}}
+{\color{brick}\put(75,14){\circle{5}}}
+{\color{grayink}\put(75,20){\line(0,1){56}}}
+\cpt{333}{68}{$3+2\sqrt2$}
+\cpt{333}{50}{$1$}
+\cpt{333}{32}{$3-2\sqrt2$}
+\cpt{333}{14}{$0$}
+\end{picture}
+\caption{Variances of the comparison Gaussian on the eight-cycle. For unit real Fourier vectors the variance is $\cot^2(\pi k/8)$, obtained directly from the nonconstant eigenmodes of $P$. Bars use the same linear scale. The circle marks the alternating mode.}\label{fig:cycle}
+\end{figure}
+
+\subsection{A sequence of additions}\label{drives}
+
+Fix an arbitrary deterministic list $x_1,\ldots,x_m$ with $m\le N$.
+From empty, add one active at each successive site and stabilize
+between additions. Denote the state after $j$ additions by $s_j$,
+and the work and departure vector of the $j$th addition alone by
+$T_j,u_j$. Set
+\[
+ I_j=\one_{\{T_j\ge K\}},\qquad
+ Y_j=\left(I_j,\ T_j/B_j,\ \sqrt{N/B_j}\,(u_j-\pi T_j)\right).
+\]
+The quantities $B_j$ are nondecreasing by batching the drives and
+using nonnegativity of additional work. This also follows by adding
+one particle to a maximizing placement.
+
+\begin{theorem}[Independent avalanche marks]\label{marks}
+Suppose $1\le k<m\le N$ and $B_k\ge e^{aN}$. For $k<j\le m$ take
+independent triples $(J_j,E_j,Z_j)$, all coordinates independent,
+with
+\[
+ J_j\sim\operatorname{Bernoulli}(1-B_{j-1}/B_j),\quad
+ E_j\sim\Exp(1),\qquad Z_j\sim\N(0,\Sigma).
+\]
+Independently take $S_m\sim\nu_m$. Then
+\begin{equation}\label{indicators}
+ \left\|\law((I_j)_{j=k+1}^m,s_m)
+       -\law((J_j)_{j=k+1}^m,S_m)\right\|_{\TV}\le\err .
+\end{equation}
+The joint law of $((Y_j)_{j=k+1}^m,s_m)$ differs by at most $\err$
+in bounded Lipschitz tests from that of
+\[
+ \big((J_j,J_j E_j,J_j\sqrt{E_j}\, Z_j)_{j=k+1}^m,S_m\big).
+\]
+Here the test is bounded by one and $1$-Lipschitz in the continuous
+variables for the sum of the preceding distances, with unrestricted
+dependence on the bits and the terminal state.
+\end{theorem}
+
+In particular the probability of no long avalanche between drives
+$k+1$ and $m$ equals $B_k/B_m+O(\err)$. The probability of at least
+one long avalanche is therefore close to one whenever the means
+grow by a diverging factor. An individual Bernoulli parameter may approach zero.
+The result applies conditionally on any drive list sampled
+independently of the stacks. In Section~\ref{feedback} we allow
+feedback from time and space, including a choice of stopping time.
+
+\begin{corollary}[Drives chosen from previous indicators]\label{adaptive}
+Under the hypotheses of Theorem~\ref{marks}, keep the first $k$
+sites fixed. For each $k<j\le m$ choose the next site by any rule
+\[
+       x_j=\phi_j(I_{k+1},\ldots,I_{j-1}),
+       \qquad \phi_j:\{0,1\}^{j-k-1}\longrightarrow V .
+\]
+Both conclusions of Theorem~\ref{marks} hold with the same
+independent comparison law, uniformly over the rules. The first
+$k$ sites and the rules may also be sampled using randomness
+independent of the stacks, in which case the conclusions hold
+conditionally on that randomness.
+\end{corollary}
+
+This conclusion concerns the marks and the last state without
+conditioning on the realized list of sites, which can reveal
+previous bits. The argument does not cover rules based on observed
+stable states. Section~\ref{feedback} treats comparisons of the work
+and the departure counts.
+
+\subsection*{How the proof works}
+The means of all-active inputs differ by at most the cost of
+transporting the particles across the graph. After a long
+run the same transport, applied to the original instruction
+stacks, leaves the endpoint unchanged. A comparison with a
+fully awakened input turns the expected residual work into
+a survival estimate. The spatial argument uses this estimate
+only after averaging over the histories that have survived.
+It replaces the directional noise one block at a time before
+turning to successive additions. Appendices~\ref{route} and~\ref{mean} prove
+Theorem~\ref{surv}. Appendix~\ref{mart} proves
+Theorem~\ref{gauss}. Appendix~\ref{list} proves
+Theorem~\ref{marks} and Corollary~\ref{adaptive}.
+A linked notation table follows the references.
+
+\section{Feedback from time and space}\label{feedback}
+
+A drive may depend on comparisons of the recorded work with
+thresholds. It may also depend on spatial information. For example,
+on a cycle we can choose the next site according to the signs of
+the first two real Fourier coefficients of the centered departure
+counts. We first identify the directions in which this argument
+works.
+
+\subsection{The directions with positive variance}\label{directions}
+Let $H$ consist of vectors constant on each connected component
+of the graph of two-step moves. Thus
+\[
+ H=\begin{cases}
+    \operatorname{span}\{\one\},&\text{on a nonbipartite graph},\\
+    \operatorname{span}\{\one,\chi\},&\text{on a bipartite graph},
+ \end{cases}
+\]
+where $\chi$ takes values $1,-1$ on the two parts. Indeed the
+components are the classes of vertices connected by even walks.
+An odd cycle allows either parity between any two vertices.
+
+\begin{lemma}\label{positive}
+We have $\ker\Sigma=H$. For $v\perp H$ in the Euclidean inner product,
+\[
+                     v^{\mathrm{T}}\Sigma v
+                        \ge \frac{\|v\|_2^2}{4N^5}.
+\]
+\end{lemma}
+
+\subsection{Rules based on comparisons}\label{rules}
+On a long run define
+\[
+           t_j=T_j/B_j,\qquad
+           z_j=\sqrt{N/T_j}\,(u_j-\pi T_j).
+\]
+A comparison is a bit of the form
+\begin{equation}\label{compare}
+   \one_{\{\alpha t_j+\langle v,z_j\rangle\ge r\}},
+   \qquad \alpha^2+v^{\mathrm{T}}\Sigma v=1 .
+\end{equation}
+We normalize each comparison having nonzero variance in the
+independent model. The threshold $r$ is arbitrary.
+
+\begin{theorem}[Adaptive observations and stopping]\label{record}
+Assume the hypotheses of Theorem~\ref{marks}. There exists $b>0$
+depending only on $a,\lambda$ with the following property. Fix
+the first $k$ sites and a seed independent of the stacks,
+allowing the seed also to specify those sites. At each step $j>k$,
+choose the site and at most $e^{bN}$ comparisons with $\|v\|_2\le e^{bN}$ using the seed
+and all previous records. On a short run record a special symbol.
+On a long run record the vector of comparison bits.
+Stop at any time $\tau\in\{k,\ldots,m\}$ determined by the seed
+and the records so far.
+
+Use the same rules in the independent model of Theorem~\ref{marks},
+with $J_j$ in place of $I_j$ and $(E_j,Z_j)$ in place of $(t_j,z_j)$
+on long runs. At stopping, draw a fresh state of law $\nu_\ell$
+if the model stops at $\ell$. Conditionally on the seed, the
+laws of the sites, records, stopping time and final state
+differ by at most $\err$ in total variation. The joint estimate
+in bounded Lipschitz tests also holds with all the marks $Y_j$
+through stopping and with unrestricted dependence on the discrete
+data.
+\end{theorem}
+
+The case $v=0$, $\alpha=1$ includes any partition of the work axis
+by polynomially many thresholds. The count of comparisons is per
+step and the comparisons at one step may be dependent.
+When $v\perp H$ the norm restriction is automatic for large $N$,
+since Lemma~\ref{positive} gives $\|v\|_2\le2N^{5/2}$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,94)
+\footnotesize
+{\color{lake}\linethickness{.8pt}
+\put(55,45){\line(1,0){14}}\put(69,22){\line(0,1){52}}
+\put(69,74){\vector(1,0){55}}\put(69,22){\vector(1,0){55}}
+\put(171,22){\line(1,0){19}}\put(190,8){\line(0,1){29}}
+\put(190,37){\vector(1,0){25}}\put(190,8){\vector(1,0){25}}}
+\cpt{29}{45}{Drive $j$}
+\cpt{96}{83}{$r$}\cpt{96}{31}{$1-r$}
+\cpl{130}{74}{Short}\cpl{130}{22}{Long}
+\cpl{221}{74}{No time recorded}
+\cpl{221}{37}{$E_j<\log 2$}
+\cpl{221}{8}{$E_j\ge\log 2$}
+\cpt{345}{74}{$r$}
+\cpt{345}{37}{$(1-r)/2$}
+\cpt{345}{8}{$(1-r)/2$}
+\end{picture}
+\caption{Three records in the independent model when $r=B_{j-1}/B_j$. A threshold at the median of a mean-one exponential splits the long part equally. The next site can be chosen separately for the three outcomes.}\label{fig:records}
+\end{figure}
+
+Appendix~\ref{obsproof} gives the proofs of
+Lemma~\ref{positive} and Theorem~\ref{record}.
+
+\subsection{Choosing the vacant site}\label{choose}
+
+Allowing the next drive to depend on the observed stable state
+can change even the last bit by a constant in total variation.
+On the complete graph with $\lambda=1/8$, take $k=N-1$, $m=N$.
+Keep the first $N-1$ sites fixed and add the last particle at
+the unique vacant site. Immediate sleep gives
+$\PP(I_N=1)\le 8/9$. We show that the comparison probability
+$1-B_{N-1}/B_N$ is at least $15/16-o(1)$.
+
+\subsection{A missing direction can record a vacancy}\label{vacancy}
+Controlling the norm in null directions is necessary
+even with just one comparison. Consider $K_{N/2,N/2}$,
+the complete bipartite graph on $N$ vertices, at $\lambda=1/8$.
+Take $k=N-1$, $m=N$, all drives fixed and the last site on the
+positive side of the bipartition. Consider the normalized comparison
+\begin{equation}\label{mismatch}
+           t_N+B_N\langle\chi,z_N\rangle\ \ge\ 4 .
+\end{equation}
+It omits the norm restriction. The model gives probability at
+most $e^{-4}$ of a long run with this outcome, since
+$\langle\chi,Z_N\rangle=0$ almost surely. The actual probability
+is at least $15/32-o(1)$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,96)
+\footnotesize
+{\color{grayink}\linethickness{.65pt}
+\put(43,65){\line(1,0){51}}\put(43,26){\line(1,0){51}}
+\put(43,26){\line(17,13){51}}\put(43,65){\line(17,-13){51}}
+\put(235,65){\line(1,0){51}}\put(235,26){\line(1,0){51}}
+\put(235,26){\line(17,13){51}}\put(235,65){\line(17,-13){51}}}
+\cpt{43}{85}{$+$}\cpt{94}{85}{$-$}\cpt{235}{85}{$+$}\cpt{286}{85}{$-$}
+\ptslp{43}{65}\ptemp{43}{26}\ptslp{94}{65}\ptslp{94}{26}
+\ptslp{235}{65}\ptslp{235}{26}\ptslp{286}{65}\ptemp{286}{26}
+{\color{lake}\put(9,65){\vector(1,0){24}}\put(201,65){\vector(1,0){24}}}
+\cpl{115}{51}{$\chi_y=1$}\cpl{115}{32}{$\chi^{\mathrm{T}}u_N=0$}
+\cpl{307}{51}{$\chi_y=-1$}\cpl{307}{32}{$\chi^{\mathrm{T}}u_N=1$}
+\cpt{69}{6}{Vacancy on the left}\cpt{261}{6}{Vacancy on the right}
+\end{picture}
+\caption{Two stable configurations on $K_{2,2}$ just before the last drive, indicated by the arrow. The left part has positive sign. Once the final state is full, the signed departure count distinguishes the two cases exactly. The identity holds on every balanced complete bipartite graph.}\label{fig:vacancy}
+\end{figure}
+
+Appendix~\ref{twocases} gives the two examples in detail.
+
+\section{Locating the slow regime on a torus}\label{sec:torus}
+
+Let $V=(\mathbb Z/L\mathbb Z)^d$, $N=L^d$, with $d,\lambda$
+fixed. Let $\rc$ be the critical density of the infinite-volume
+symmetric activated random walk on $\mathbb Z^d$ with independent
+Poisson input. We give two ways of obtaining \eqref{slow} and
+specify the role of the stationary cube estimate.
+
+\subsection{Existing slow-phase arguments}
+
+\begin{corollary}\label{known}
+On the cycle the conclusions of Theorems~\ref{surv}--\ref{marks} and~\ref{record}
+hold uniformly starting at any mass at least $(\rc+\epsilon)N$,
+for fixed $\epsilon>0$. In every fixed dimension there exists
+$t_0=t_0(d,\lambda)<1$ such that they hold uniformly starting
+at any mass at least $t_0N$.
+\end{corollary}
+
+\subsection{A finite-volume criterion up to polynomial factors}\label{wire}
+
+For this criterion take any connected simple graph, of maximum
+degree $\Delta$. For a vertex $x$, wire $W=V\setminus\{x\}$ by killing jumps to
+$x$. Let $S_W$ be its stationary mass, i.e.\ the mass obtained
+by stabilizing one active per site, and write
+$a_n=\min_x\PP(S_{V\setminus\{x\}}\ge n-1)$. This minimum is
+positive since the initial particles all sleep if the first instruction at
+every vertex is sleep. On the torus the
+probability is independent of $x$. This stationary law is invariant under a
+drive at each fixed site by Levine and Liang~\cite{LL}. In
+particular it is stationary for drives from a uniformly chosen
+neighbor of $x$.
+
+\begin{proposition}\label{puncture}
+For fixed $\lambda$ there is a constant $C$ such that
+\[
+       \frac{1}{4a_n}\le 1+B_n
+           \le \frac{C\Delta N^3}{a_n},\qquad 1\le n\le N.
+\]
+Consequently $N^{-1}\log(1+B_n)$ differs from
+$-N^{-1}\log a_n$ by $O(\log N/N)$, without a density assumption.
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,92)
+\footnotesize
+{\color{grayink}\linethickness{.7pt}
+\put(45,70){\line(1,0){55}}\put(100,70){\line(1,-1){26}}
+\put(126,44){\line(-1,-1){26}}\put(100,18){\line(-1,0){55}}
+\put(45,18){\line(-1,1){26}}\put(19,44){\line(1,1){26}}
+\put(199,44){\line(1,0){152}}}
+\ptact{45}{70}{1}\ptact{100}{70}{2}\ptact{126}{44}{3}
+\ptact{100}{18}{4}\ptact{45}{18}{5}\put(19,44){{\color{brick}\circle*{16}}}\cpt{19}{44}{\color{white}$x$}
+
+\ptact{199}{44}{1}\ptact{237}{44}{2}\ptact{275}{44}{3}
+\ptact{313}{44}{4}\ptact{351}{44}{5}
+{\color{brick}\put(190,44){\vector(-1,0){17}}\put(360,44){\vector(1,0){17}}}
+\cpt{275}{71}{\textnormal{Start at 1 or 5}}
+\cpt{275}{15}{\textnormal{Returns go to the held vertex}}
+\end{picture}
+\caption{Puncturing a six-cycle at $x$ gives a path with both exits leading to $x$. Numerals label vertices. The distinguished vertex is held during each off-site stabilization. Its next departure drives the path from one of the two ends.}\label{fig:puncture}
+\end{figure}
+
+\subsection{What a cube-density input would add}\label{cubeimp}
+
+For a wired cube $C_\ell=\{1,\ldots,\ell\}^d$ denote the analogous
+stationary mass by $S_{C_\ell}$. For a killed walk $P_0$ put
+$D_J=\det(I-(P_0)_{JJ})$ for the determinant on a set $J$.
+The following implication isolates
+a one-sided consequence of the limit proposed in~\cite{cube}.
+We keep the input explicit. The proof below requires neither a
+lower tail nor a uniform mixing estimate.
+\begin{proposition}\label{cube}
+Suppose for every fixed $\epsilon>0$ that
+\begin{equation}\label{input}
+ \liminf_{\ell\to\infty}
+ \PP\big(S_{C_\ell}>(\rc+\epsilon)\ell^d\big)=0 .
+\end{equation}
+Then \eqref{slow} holds uniformly for $n\ge(\rc+\epsilon)N$
+on the torus in every fixed dimension, for each fixed positive
+gap. This extends the work, endpoint, fluctuation and drive
+estimates to this range.
+\end{proposition}
+
+\smallskip
+\noindent\textbf{Scope.}
+Corollary~\ref{known} does not use \eqref{input}.
+In dimensions above one the extension in Proposition~\ref{cube}
+to the entire range above $\rc$ is conditional on \eqref{input}.
+We give no proof of that input here. All results on work concern jump counts. Identifying the duration in physical time
+would additionally require control of the number of active particles.
+
+Appendix~\ref{torproof} proves Corollary~\ref{known} and
+Propositions~\ref{puncture} and~\ref{cube}.
+
+\section{Open problems}\label{questions}
+
+\subsection*{1. The scale of the next avalanche}
+On a sequence of tori, take $j/N\to\rho$ in an interval where
+\eqref{slow} holds uniformly. Does $B_{j-1}/B_j$ have a limit
+depending only on $\rho,d,\lambda$? Theorem~\ref{marks} reduces
+the drive probability to this ratio. The polynomial loss in
+Proposition~\ref{puncture} prevents taking that ratio. Even a limit for
+$N^{-1}\log B_j$ would leave changes at one-particle resolution
+uncontrolled.
+
+\subsection*{2. Physical time}
+For an all-active input, let $D$ be the time to stabilization
+under the original continuous-time clocks. Under what conditions
+on the graphs and masses does $ND/T$ converge in probability on
+long runs to a finite positive constant? The martingale in
+Appendix~\ref{mart} counts departure directions. It does not
+control the reciprocal of the number of active particles, which
+determines the waiting times.
+
+\subsection*{3. How much precision can a rule use?}
+What is the largest exponential growth rate of the number of
+work thresholds compatible with Theorem~\ref{record} on a fixed
+family of graphs? The comparison estimate in Appendix~\ref{obsproof}
+charges a neighborhood to each threshold and sums these costs. When the thresholds resolve
+individual jump counts, parity can carry information that this
+estimate discards.
+
+\subsection*{4. Polynomial work}
+How slowly can $B_n$ grow while the mean-one exponential
+approximation and the self-normalized Gaussian approximation
+still hold with errors tending to zero? In particular, can the
+cutoff $K$ be replaced by a scale close to the walk cover time
+on transitive graphs? Our transport estimate sends the particles
+to their targets one at a time and our coverage estimate
+uses the longest single trajectory.
+
+\subsection*{5. A one-sided density bound}
+Can one obtain \eqref{input} directly from the infinite-volume
+dynamics along some sequence of side lengths, for every
+$d\ge2$? The factor $e^{C_{d,\alpha}k}$ in the comparison of
+Appendix~\ref{torproof} requires a small initial probability to
+start the argument. A bound close to one is insufficient.
+
+\section*{Finite checks}
+The accompanying program \texttt{check\_graphs.py} uses rational
+arithmetic. For all 771 connected labeled simple graphs with
+two to five vertices it checks the covariance formula, its kernel
+and the lower bound in Lemma~\ref{positive}. At sleep rate $1/8$
+it also solves the absorbing chains on the paths and complete
+graphs of orders three and four and on $K_{2,2}$. The two rules
+of toppling the first or last available vertex give the same
+expected departure vector and terminal probabilities in all 670
+closed-graph states considered. The program compares batch
+and successive drives for 1,098 lists and verifies the signed
+balance of Section~\ref{vacancy} on 470 transitions, counting
+both schedules. These are finite checks. No asymptotic estimates
+are inferred from them.
+
+\clearpage
+\appendix
+
+\section{Transport to a prescribed active placement}\label{route}
+
+We use the instruction stacks and least action for activated random
+walk~\cite[Section 2]{Rolla}. An instruction is sleep with probability
+$p=\lambda/(1+\lambda)$ and is otherwise an independent walk step.
+A legal toppling uses the next instruction at an active site. An
+acceptable toppling may also wake a sleeper there to execute the
+instruction. A stabilizing acceptable sequence bounds the legal
+odometer from above, including its jump counts. These facts are
+local and apply on a closed finite graph whenever the stabilizations
+involved terminate. Adding particles between legal stabilizations
+or batching all additions at time zero gives the same cumulative
+counts and final state. A legal schedule can be chosen without
+revealing unused instructions. We use this convention throughout.
+
+For the simple walk the maximal mean hitting time is at most $N^3$.
+Indeed the commute time is twice the number of edges times the
+effective resistance, which is bounded by the length of a simple
+path~\cite{DS}. The Markov property therefore bounds each hitting
+time tail at $2rN^3$ by $2^{-r}$.
+
+\begin{lemma}[Transport]\label{transport}
+For all active placements $b,b'$ of the same mass there is an
+acceptable prefix from $b$ to $b'$ with jump vector $v$ satisfying
+\[
+       \E|v|_1\le N^4,\qquad
+       \PP(|v|_1>N^6)\le e^{-cN^2}.
+\]
+On the unused stacks the legal stabilization from $b'$ has its
+ordinary law, independently of the prefix. If $u$ is the original
+legal jump vector from $b$ on the same stacks, then on
+$\{v\le u\}$ the new jump vector equals $u-v$ and the two stable
+configurations agree.
+\end{lemma}
+
+\begin{proof}
+Assign each particle a target with multiplicities $b'$. Route
+each in turn to its target, waking it after any successful sleep,
+and then leave it active. At shared sites a failed sleep has no
+effect. Thus no sleeper is left at the end of the prefix. The
+walk estimates, a union bound over labels and freshness of the
+unread tails give the first assertions.
+
+For the equality, group the instructions at each site into jumps
+and the intervening strings of sleeps. Let $\xi_x(i)$ indicate that
+a sleep precedes jump $i$ after jump $i-1$, and take $\xi_x(0)=0$.
+If $A(w)$ counts arrivals generated by the first $w_x$ jumps at
+each site, then the legal jump vector from active input $b$ is the
+least fixed point of
+\[
+ w_x=b_x+A_x(w)-\xi_x(b_x+A_x(w)).
+\]
+Indeed the response to $r$ inputs is $r-\xi_x(r)$, since only the
+last possible sleep can survive. This is nondecreasing in $r$.
+To realize the iteration from zero, delay all jump arrivals
+until the local batches have stabilized, then deliver them and
+repeat. The same topplings can be performed with
+arrivals delivered at the time of the jump. At each stage the
+local state in that order is the delayed state with its pending
+arrivals added. This follows by commuting an addition past a
+legal local instruction. An extra arrival preserves legality.
+Thus the legal odometer bounds the iteration. Monotonicity
+also bounds it by any fixed point. At termination the batches
+have delivered every arrival and give the legal stabilization. At a routed site the prefix stops
+immediately after a jump, and $b'=b+A(v)-v$. For $v\le u$ the
+residual input at $x$ in the proposed fixed point $u-v$ is
+$r=b_x+A_x(u)-v_x\ge0$. For $r>0$ its sleep mark on the tail is
+the old mark at $r+v_x$. For $r=0$ the original equation forces
+$u_x-v_x=0$. Thus $u-v$ solves the tail equations. The legal
+continuation uses at most these counts. Conversely the prefix
+followed by the continuation is an acceptable stabilization,
+so its total counts dominate $u$. Equality of the jump vectors
+implies equality of the final states by conservation.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,91)
+\footnotesize
+{\color{grayink}
+\put(136,69){\line(1,0){227}}\put(136,38){\line(1,0){227}}}
+\cpl{12}{80}{Input count $r$}
+\cpl{12}{55}{Sleep mark $\xi_x(r)$}
+\cpl{12}{21}{Departures $r-\xi_x(r)$}
+\cpt{150}{80}{$0$}\cpt{200}{80}{$1$}\cpt{250}{80}{$2$}\cpt{300}{80}{$3$}\cpt{350}{80}{$4$}
+\cpt{150}{55}{$0$}\cpt{200}{55}{$0$}\cpt{250}{55}{{\color{brick}$1$}}\cpt{300}{55}{{\color{brick}$1$}}\cpt{350}{55}{$0$}
+{\color{lake}\linethickness{1.2pt}
+\put(150,8){\line(50,6){50}}\put(200,14){\line(1,0){50}}
+\put(250,14){\line(50,6){50}}\put(300,20){\line(50,12){50}}
+\put(150,8){\circle*{3}}\put(200,14){\circle*{3}}\put(250,14){\circle*{3}}\put(300,20){\circle*{3}}\put(350,32){\circle*{3}}}
+\cpt{150}{18}{$0$}\cpt{200}{24}{$1$}\cpt{250}{24}{$1$}\cpt{300}{10}{$2$}\cpt{350}{21}{$4$}
+\end{picture}
+\caption{Local response for one instruction stack. A sleep mark before jumps two and three makes the response flat from input one to two. With four inputs there is no final sleep mark and all four depart. The slope between consecutive points may vary, but the response is nondecreasing.}\label{fig:response}
+\end{figure}
+
+We need one uniform coverage bound. In a legal run label the
+particles and presample independent walks, revealing a step of a
+label only when it jumps. The next direction of a chosen particle is fresh, so the
+unlabelled process has the same law. On $T\ge K$ some label takes at least $N^{11}$ steps.
+In the first $N^{11}$ steps of a fixed walk divide time into $N^6$
+intervals of $N^5$ steps each. A union bound using the hitting
+estimate, over labels, vertices and intervals (testing hits by
+the penultimate step), gives
+\begin{equation}\label{cover}
+ \PP_\eta(T\ge K,\ \min_x u_x<N^6)\le e^{-cN^2}.
+\end{equation}
+The estimate is unconditional, so selection of the most mobile
+label does not require independence of its length and walk.
+
+For the rest of the proof write $B=B_n$. Any mixed start is
+dominated in mean work by its all-active version. In fact the mixed
+schedule can be replayed from that version holding the extra
+awakened residents still until their first arrivals. At that time
+the two local states agree. The replay is legal and can be continued
+if some residents never receive an arrival. Hence $q_\eta\le1$.
+For active placements Lemma~\ref{transport} and least action give
+$\E_bT\le N^4+\E_{b'}T$, proving the asserted spread of means.
+
+At the instant after $r$ jumps, if reached, the conditional expected
+remaining work is at most $B$. Consequently
+\[
+ \E_b T\le r+B\,\PP_b(T\ge r),\qquad
+ \PP_b(T<K)\le (K+N^4)/B.
+\]
+By \eqref{cover} and Lemma~\ref{transport}, transport from $b$ to
+a maximizer couples the endpoints except with probability at most
+$(K+N^4)/B+2e^{-cN^2}$. This proves the endpoint assertion for
+all-active starts. It also shows that the transition kernel of
+waking every sleeper and restabilizing has all rows within this
+distance of $\nu_n$. Every stationary law has the same bound.
+For large $N$ the maximal distance between rows is strictly below
+one, hence the stationary law is unique.
+
+\section{A residual mean identity}\label{mean}
+
+Write $A_r=\{T\ge r\}$, $A_0$ the sure event, and let $\eta_r$
+be the state just after jump $r$ on $A_r$, with $\eta_0=\eta$.
+Use the history stopped at that jump or earlier stabilization,
+without testing whether another jump will occur. On $A_r$ the
+remaining process has its ordinary law from $\eta_r$. Define
+\[
+       F(r)=B^{-1}\E_\eta(T-r)_+
+           =\E_\eta[\one_{A_r}q_{\eta_r}],
+       \qquad S(r)=\PP_\eta(A_r).
+\]
+We claim uniformly over all states $\zeta$ of mass $n$ that
+\begin{equation}\label{restart}
+ q_\zeta\ge \PP_\zeta(T\ge K)-\epsilon,\qquad
+ \epsilon=(K+N^4)/B+2e^{-cN^2}.
+\end{equation}
+To see this, replay the first $K$ jumps of the mixed run, or the
+whole run if shorter, from its fully awakened version. On early
+stabilization, or if a site has not received an arrival by jump
+$K$, at most $K+B$ jumps in conditional expectation are needed
+in total for the awakened version, counting the prefix. On the
+complement the two processes coincide after jump $K$. The
+probability of missing an arrival on $A_K$ is at most $e^{-cN^2}$
+by the same labeled-walk proof as \eqref{cover}. The early and
+missing-arrival events are determined by the prefix. Thus
+\[
+ B-N^4\le \E_{\mathrm{awake}(\zeta)}T
+ \le \E_\zeta T+K+B\big(\PP_\zeta(T<K)+e^{-cN^2}\big),
+\]
+as claimed. This argument never conditions unused stacks on a
+future coverage event.
+
+Using \eqref{restart} at $r$ gives
+\[
+ S(r+K)-\epsilon\le F(r)\le S(r),\qquad
+ F(r)-F(r+1)=S(r+1)/B .
+\]
+Since each decrement is at most $1/B$, for $r\ge K$ we get
+\begin{equation}\label{resid}
+ 0\le S(r)-F(r)
+ =\E_\eta[\one_{A_r}(1-q_{\eta_r})]\le\epsilon+K/B .
+\end{equation}
+For $r\ge K$ the difference between $F(r+1)$ and
+$(1-1/B)F(r)$ is therefore at most $(\epsilon+(K+1)/B)/B$.
+Summing the geometric errors, using $|F(K)-q_\eta|\le K/B$
+and the uniform $O(B^{-1})$ error of replacing $(1-1/B)^r$
+by $e^{-r/B}$, gives $S(r)=q_\eta e^{-r/B}+O(\err)$.
+For the last replacement, $-\log(1-1/B)=B^{-1}+O(B^{-2})$
+and $\sup_{z\ge0}ze^{-z}<\infty$ suffice.
+
+Replay also bounds the distance of the terminal law from $\nu_n$
+for any $\zeta$ by
+\begin{equation}\label{terminal}
+ \|\law_\zeta(s)-\nu_n\|_{\TV}
+ \le \PP_\zeta(T<K)+\err\le 1-q_\zeta+O(\err).
+\end{equation}
+Use this inequality at jump $r$ and integrate on $A_r$.
+Equation~\eqref{resid} proves \eqref{jointtail}, completing
+Theorem~\ref{surv}.
+
+\section{A martingale at the random stabilization time}\label{mart}
+
+We prove Theorem~\ref{gauss}. The main issue is dependence of the
+terminal time on the walk directions. We compare one block at a time
+to a Gaussian increment and an independent stopping decision. The
+comparison of stopping probabilities holds on average over surviving
+histories, which suffices.
+
+\subsection*{Directional noise}
+
+For each jump $y\to z$, write $e_y$ for a coordinate vector,
+$p_y=P^{\mathrm{T}}e_y$ and set
+\[
+ \Delta M=\sqrt{N/B}\,G(e_z-p_y),\qquad
+ C_y=G\big[\diag(p_y)-p_yp_y^{\mathrm{T}}\big]G^{\mathrm{T}}.
+\]
+The departure vertex is exposed before the direction, so the
+increments are centered with conditional covariance $(N/B)C_y$.
+After stabilization extend the list by sending a single auxiliary
+walk from a fixed vertex, with fresh directions. One may reveal
+whether a next real jump exists, and its departure vertex if so,
+by processing the sleep instructions before revealing its direction.
+This gives a martingale $M_r$ at deterministic jump indices, with
+$M_0=0$, whose increments up to the last real jump are unchanged.
+
+Below, $C N^C$ denotes polynomial factors with absolute exponents.
+They suffice since our block lengths will be exponential.
+The Euclidean operator norms of $G,\Sigma,C_y$ are polynomial.
+Indeed $\pi_{\min}\ge N^{-2}$. The variance in $\pi$ of any function
+is bounded by its squared range, hence by $N$ times the sum of its
+squared differences over edges. The last sum is $2|E_{\rm gr}|$
+times the Dirichlet form, where $E_{\rm gr}$ denotes the edge set.
+The spectral gap is at least $N^{-3}$. Reversible diagonal
+conjugation to a symmetric operator costs at most
+$\sqrt{\pi_{\max}/\pi_{\min}}$. The asserted bounds follow.
+
+For a real prefix of $r$ jumps let $a_r$ be its departure vector
+and $b_0,b_r$ the initial and current vectors of particle numbers.
+Conservation and $G(I-P^{\mathrm{T}})=I-\pi\one^{\mathrm{T}}$ give
+\begin{equation}\label{cons}
+ \sqrt{N/B}\,(a_r-r\pi)=M_r+\sqrt{N/B}\,G(b_0-b_r).
+\end{equation}
+Thus $X_n$ differs from $M_T$ by at most $CN^C/\sqrt B$.
+For any block of $h$ consecutive directions in the extended list,
+the unscaled counterpart of \eqref{cons} holds with the difference
+of the counts at the two ends, plus the analogous difference for
+the auxiliary walk if necessary. The combined vector of these
+differences has $\ell^1$ norm at most $2N+2$.
+
+Condition on the history at the start of an extended block.
+Denote conditional expectation by $\E_0$, the block departure counts
+by $v$ and the change in $M$ by $D$. Taking expectations in the
+unscaled identity just described yields
+$\|\E_0v-h\pi\|_2\le CN^C$. Since $N\sum_y\pi_y C_y=\Sigma$,
+martingale orthogonality gives
+\begin{equation}\label{blockmom}
+ \E_0D=0,\qquad
+ \left\|\E_0 DD^{\mathrm{T}}-\frac{h}{B}\Sigma\right\|_{\rm op}
+       \le CN^C/B,\qquad
+ \E_0\max_{i\le h}\|D_i\|_2^4\le CN^C(h/B)^2 ,
+\end{equation}
+where $D_i$ are partial block changes. For the last inequality,
+each coordinate increment is bounded by $CN^C/\sqrt B$. The
+maximal Azuma bound for that coordinate follows by stopping the
+exponential supermartingale at the first crossing. Integrating
+the tail and using $\|x\|_2^4\le N\sum_i x_i^4$ gives the claim.
+
+\subsection*{Stopping in a block}
+
+Take $h=\lfloor B e^{-\gamma N}\rfloor$, $\delta=h/B$, where
+$\gamma>0$ is sufficiently small compared with $a$ and with the
+exponents in Theorem~\ref{surv} and \eqref{resid}. In particular
+$h\ge K$, $1/B\le\delta^3$, and all previously obtained exponential
+errors are at most $\delta^3$, after decreasing $\gamma$.
+Use $r_j=K+jh$ and $L=\lceil N/\delta\rceil$. On $A_{r_j}$ write
+$\PP_j,\E_j$ for the future law conditional on the observed
+history, and put $H_j=\{r_j\le T<r_{j+1}\}$.
+Theorem~\ref{surv} applied to the next $h$ jumps, together with
+\eqref{terminal}, gives
+\begin{equation}\label{kill}
+ \sup_A\left|\PP_j(H_j,\ s\in A)
+              -(1-e^{-\delta})\nu_n(A)\right|
+ \le C(1-q_{\eta_{r_j}}+\delta^3).
+\end{equation}
+Indeed subtract the marked survival measure at $h$ from the
+unrestricted endpoint measure. By \eqref{resid}, the integral
+of the right side on $A_{r_j}$ is $O(\delta^3)$, and
+$\PP_\eta(H_j)\le C\delta$. No conditional estimate uniform over
+all surviving states is needed.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,83)
+\footnotesize
+{\color{sky}\put(77,28){\rule{221pt}{21pt}}}
+{\color{grayink}\put(14,38){\vector(1,0){353}}}
+{\color{lake}\linethickness{.95pt}
+\put(77,23){\line(0,1){30}}\put(298,23){\line(0,1){30}}
+\put(77,62){\line(1,0){221}}\put(77,59){\line(0,1){6}}\put(298,59){\line(0,1){6}}}
+{\color{brick}\put(198,38){\circle*{6}}}
+\cpt{77}{12}{$r_j$}\cpt{198}{12}{$T$}\cpt{298}{12}{$r_{j+1}$}
+\cpt{187}{74}{$h$ \textnormal{directions}}
+\cpt{135}{48}{real jumps}
+\cpt{248}{48}{auxiliary walk}
+\cpt{40}{48}{survival}
+\end{picture}
+\caption{One block on the event $r_j\le T<r_{j+1}$. The auxiliary walk supplies the remaining directions for an unconditional moment calculation. The observed work stops at $T$. The stopping payoff is approximated at the left endpoint of the block.}\label{fig:block}
+\end{figure}
+
+First smooth $f$ in its spatial variable by convolution with
+$\N(0,\sigma^2 I)$, $\sigma=\delta^{1/20}$. This changes its
+values by at most $\sigma\sqrt N$, preserves the Lipschitz bound,
+and bounds derivatives in the spatial variables up to order
+three by $CN^C\sigma^{-3}$ by differentiation of the Gaussian
+kernel. Call the smoothed test $g$. Define $V_L=0$ and backwards
+for $0\le j<L$ let
+\[
+ V_j(x)=(1-e^{-\delta})\int g(j\delta,x,s)\,\nu_n(\dd s)
+      + e^{-\delta}\E V_{j+1}(x+\sqrt\delta\,Z).
+\]
+The same derivative and Lipschitz bounds hold for all $V_j$,
+since the two coefficients sum to one.
+
+We claim that for each $j<L$,
+\begin{align}
+ \big|\, &\E_\eta[\one_{H_j}g(T/B,M_T,s)]
+       +\E_\eta[\one_{A_{r_{j+1}}}V_{j+1}(M_{r_{j+1}})]
+       -\E_\eta[\one_{A_{r_j}}V_j(M_{r_j})]\,\big| \notag\\
+ &\hspace{24mm}\le CN^C\sigma^{-3}
+             (\delta^{5/4}+\delta^3+B^{-1}).\label{bell}
+\end{align}
+Here are the details. On $H_j$ replace $(T/B,M_T)$ by
+$(j\delta,M_{r_j})$. The time error in expectation is at most
+$C\delta(K/B+\delta)$. For the spatial error use
+\eqref{blockmom} and H\"older's inequality to obtain
+\[
+ \E_\eta\big[\one_{H_j}\max_{i\le h}\|D_i\|_2\big]
+ \le CN^C\delta^{1/2}\PP_\eta(H_j)^{3/4}
+ \le CN^C\delta^{5/4}.
+\]
+Use \eqref{kill} to replace the resulting marked stopping term
+by the first term of the recursion.
+
+For the continuation term take $x=M_{r_j}$ on $A_{r_j}$ and
+$D=M_{r_{j+1}}-M_{r_j}$ using the extended block. Write the term
+as the unrestricted expectation on $A_{r_j}$ of $V_{j+1}(x+D)$
+minus the expectation on $H_j$. In the subtracted term one can
+replace $D$ by zero with the same $CN^C\delta^{5/4}$ error.
+Apply \eqref{kill} to this term. The difference between subtracting
+$(1-e^{-\delta})V_{j+1}(x)$ and subtracting
+$(1-e^{-\delta})\E_j V_{j+1}(x+D)$ costs at most
+$CN^C\delta^{3/2}$ by \eqref{blockmom}. Finally Taylor's formula
+to second order at $x$ and \eqref{blockmom} give
+\[
+ \left|\E_j V_{j+1}(x+D)
+        -\E V_{j+1}(x+\sqrt\delta\,Z)\right|
+ \le CN^C\sigma^{-3}(B^{-1}+\delta^{3/2}).
+\]
+The linear terms vanish. The quadratic terms use the covariance
+estimate and both third absolute moments are at most
+$CN^C\delta^{3/2}$. This proves \eqref{bell}.
+
+Sum the comparison over $j<L$. The total error is bounded by
+$CN^C\delta^{-1}\sigma^{-3}(\delta^{5/4}+\delta^3+B^{-1})$,
+which is exponentially small for $\sigma=\delta^{1/20}$.
+The chance of survival through $r_L$ is at most
+$e^{-N}+O(\err)$ by Theorem~\ref{surv}. On $A_K$ the initial
+argument $M_K$ differs from zero by at most $CN^C/\sqrt B$ since
+$K$ is polynomial. Also $\PP_\eta(A_K)=q_\eta+O(\err)$.
+Thus the expectation in \eqref{gtest} equals $q_\eta V_0(0)$
+up to exponentially small error, allowing for \eqref{cons} and
+smoothing.
+
+To identify $V_0(0)$, put $j=\lfloor E/\delta\rfloor$. The
+probability of this index is $(1-e^{-\delta})e^{-j\delta}$.
+The sum of $j$ independent Gaussian increments has the law of
+$\sqrt{j\delta}\,Z$. The recursion therefore evaluates the
+Gaussian test at $(j\delta,\sqrt{j\delta}\,Z,S)$ on $j<L$,
+with zero payoff otherwise. Rounding changes its expectation by
+at most $\delta+\sqrt\delta\,\E\|Z\|_2$, and truncation costs at
+most $e^{-N}$. This proves \eqref{gtest}.
+
+For the self-normalized statement choose $\tau=e^{-bN}$ with
+$b>0$ small. The portion $T\ge K,\ T/B<\tau$ has probability
+at most $\tau+O(\err)$ by Theorem~\ref{surv}, and the corresponding
+exponential tail at zero is at most $\tau$. In the test replace
+$x$ by its Euclidean projection on the ball of radius $\tau^{-1}$
+divided by $\sqrt{\max(t,\tau)}$. This costs no further error
+except for large spatial norms, whose probabilities are
+$O(CN^C\tau^2)$ on both sides. Indeed $\E\|M_T\|_2^2\le CN^C$
+by summing the pre-jump conditional second moments with
+$\sum_{i\ge1}\PP(T\ge i)=\E T\le B$. For this computation reveal
+the existence of jump $i$ before its direction and set its increment
+to zero if it does not occur. Use \eqref{cons} for $X_n$.
+The modified test has Lipschitz constant at most $C\tau^{-5/2}$,
+so applying \eqref{gtest} after rescaling proves the result for
+small enough $b$. This completes Theorem~\ref{gauss}.
+
+\section{The joint law along a drive list}\label{list}
+
+Let $\mu_j$ denote the actual law of $s_j$ for the deterministic
+list. Batching and Theorem~\ref{surv} imply
+\[
+ \|\mu_j-\nu_j\|_{\TV}\le\err,\qquad
+ B_j-N^4\le\E\sum_{i=1}^j T_i\le B_j
+                  \quad (k\le j\le m).
+\]
+Initialize step $j>k$ with a sample of $\mu_{j-1}$ and add
+$x_j$, waking the resident if present. For the resulting mixed
+input $\eta$, averaging $q_\eta$ at mass $j$ yields
+\[
+ \E q_\eta=\frac{\E T_j}{B_j}
+       =1-\frac{B_{j-1}}{B_j}+O(N^4/B_j).
+\]
+This is an assertion about the actual marginal, with no
+conditioning on previous avalanches.
+
+By Theorem~\ref{gauss}, the joint law on $I_j=1$ of this step's
+marks and output agrees in the stated tests with the long part
+of the proposed independent law, with error $\err$. The output
+law in that comparison may be replaced by $\mu_j$.
+For $I_j=0$, subtract the long endpoint measure from $\mu_j$
+using \eqref{jointtail} at $K$. Both continuous entries of $Y_j$
+on this short event have combined norm at most
+$K/B_j+2K\sqrt{N/B_j}$ and may be replaced by zero. Thus one
+step from $\mu_{j-1}$ gives, up to $\err$, the proposed mark
+independent of an output with law $\mu_j$. For bits alone the
+bound holds in total variation.
+
+Now replace consecutive steps starting at $k+1$. At each
+replacement the preceding model marks are independent of the
+current input with law $\mu_{j-1}$. Integrating a joint test
+over future actual transitions from the output state gives an
+admissible one-step test, since those transitions do not use
+any previous marks. The total error is bounded by $N$ times the
+uniform one-step error, plus the terminal replacement of $\mu_m$
+by $\nu_m$. This proves Theorem~\ref{marks}.
+
+\begin{proof}[Proof of Corollary~\ref{adaptive}]
+For each $j>k$ and each fixed site $x$, start from $\nu_{j-1}$,
+add at $x$ and record the mark and output state. Their joint law
+differs by at most $O(\err)$ in the stated tests from the product
+of the comparison mark law at $j$ and $\nu_j$. Indeed, append $x$
+to any fixed list of length $j-1$ and apply the one-step estimate
+above. Replacing $\mu_{j-1}$ by $\nu_{j-1}$ at the input and
+$\mu_j$ by $\nu_j$ in the product costs $O(\err)$ by total
+variation. The estimate is uniform in $x$.
+
+First replace the actual state at $k$ by an independent sample
+from $\nu_k$, at cost $O(\err)$. Replace transitions in increasing
+order of $j$. Given the preceding comparison marks, the input
+has law $\nu_{j-1}$ and $x_j$ is fixed. For fixed current bit and
+output state, the law of all later actual transitions is unchanged
+when only the continuous coordinates of the current mark vary.
+Averaging the full test over those transitions therefore preserves
+its Lipschitz bound in these coordinates. The one-step estimate
+applies, and the replacement produces a fresh independent state
+of law $\nu_j$. Summing at most $N+1$ errors proves the joint
+test bound. Indicators of events in the bits and last state are
+admissible tests, giving~\eqref{indicators}.
+\end{proof}
+
+\section{Spatial comparisons}\label{obsproof}
+
+\begin{proof}[Proof of Lemma~\ref{positive}]
+Write $D_\pi=\diag(\pi)$, $w=G^{\mathrm{T}}v$. Reversibility gives
+\[
+ \frac{v^{\mathrm{T}}\Sigma v}{N}
+   =w^{\mathrm{T}}D_\pi(I-P^2)w
+   =\tfrac12\sum_{i,k}\pi_i(P^2)_{ik}(w_i-w_k)^2 .
+\]
+Each positive conductance is at least $N^{-3}$, by considering
+a single two-step path through a vertex $j$ and its contribution
+$1/(2|E_{\rm gr}|\deg j)$. Within each component compare every
+value to that at a fixed root along a path of at most $N-1$
+edges. Cauchy--Schwarz and the sum over vertices give
+\[
+ \operatorname{dist}(w,H)^2
+ \le N^2 \!\!\!\sum_{\substack{i<k\\(P^2)_{ik}>0}}\!\!(w_i-w_k)^2
+ \le N^4 v^{\mathrm{T}}\Sigma v.
+\]
+Since $P$ preserves $H$ and $(I-P)w=v-\one\pi^{\mathrm{T}}v$,
+\[
+ \operatorname{dist}(v,H)
+ \le (1+\sqrt N)\operatorname{dist}(w,H)
+\]
+by the Frobenius bound on $P$. This proves the inequality.
+Conversely $G^{\mathrm{T}}\one=0$ and, in the bipartite case,
+$G^{\mathrm{T}}\chi=\chi/2$ since $\pi^{\mathrm{T}}\chi=0$.
+Both give zero in the two-step form.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{record}]
+First strengthen the one-step estimate used for
+Corollary~\ref{adaptive}. On long runs we can include $z_j$ as
+an additional continuous coordinate, with comparison coordinate
+$Z_j$. In the projection argument at the end of the proof of
+Theorem~\ref{gauss}, retain the original $x$ as well as the
+truncated, rescaled one. This adds at most one to the Lipschitz
+constant there. The bounds on the two exceptional probabilities
+are unchanged. Thus the comparison for one step from $\nu_{j-1}$
+holds with error at most $e^{-c_0N}$, uniformly in the site,
+for a fixed $c_0>0$. The short part requires no additional coordinate.
+
+Fix the seed and the preceding records in the replacement argument.
+At this step the comparisons are fixed. Write $L$ for their number
+and $d_i(t,z)=\alpha_i t+\langle v_i,z\rangle-r_i$. Each $d_i$
+is $A$-Lipschitz for $A=1+e^{bN}$ by the norm restriction.
+Each $d_i(E_j,Z_j)$ has density bounded by $\sqrt2$. Indeed
+one of the exponential coefficient and the Gaussian standard
+deviation has absolute value at least $1/\sqrt2$. Convolution
+with the other independent summand preserves the density bound.
+
+On the long part let
+\[
+ h(t,z)=\max_{1\le i\le L}
+       \min\{1,(2-|d_i(t,z)|/\delta)_+\},
+ \qquad \delta=e^{-2bN},
+\]
+with $h=0$ for $L=0$. Its Lipschitz constant is at most $A/\delta$.
+Its integral under the comparison law is at most $4\sqrt2 L\delta$.
+By the strengthened one-step estimate its integral under the
+actual law is at most this quantity plus
+$(1+A/\delta)e^{-c_0N}$. Both integrals include the long-run
+indicator.
+
+After integrating all future transitions, a bounded test $g$ is
+$1$-Lipschitz in the continuous coordinates for fixed output
+state and fixed comparison bits. Replace it on the long part by
+$(1-h)g$. Within one bit pattern the new Lipschitz constant is
+at most $1+A/\delta$. For two different bit patterns pick a
+comparison whose signs differ. If both points have
+$|d_i|\le\delta$, both modified values vanish. Otherwise the
+points are at least $\delta/A$ apart and the difference of the
+values is at most two. This gives a global bound $1+2A/\delta$.
+The short part is unchanged.
+
+The one-step error including both changes is therefore
+\[
+               O\big(L\delta+(1+A/\delta)e^{-c_0N}\big).
+\]
+Choose $0<b<c_0/4$. Replacing the transitions in increasing order
+as in Corollary~\ref{adaptive} gives exponential accuracy at each
+fixed horizon. At horizon $\ell$ multiply the test by the indicator
+of stopping at $\ell$, extending the rules arbitrarily after stopping.
+This indicator uses only the records. Sum the bounds over
+$\ell=k,\ldots,m$, using the initial endpoint estimate at $k$.
+Indicators of events in the discrete observations and final state
+give the total variation claim.
+\end{proof}
+
+\section{Two ways to detect a vacancy}\label{twocases}
+\subsection{The complete graph}
+We first verify the estimates in Section~\ref{choose}.
+
+At mass $n\in\{N-1,N\}$ let $A$ count active particles and put
+$R=\lfloor N/3\rfloor$. For $1\le A<R$ the upward rate is
+$A(n-A)/(N-1)\ge A/2$ since each jump to a sleeper wakes it.
+The downward rate is at most $A/8$. Thus $4^{-A}$ stopped at
+$0$ or $R$ is a supermartingale. Starting at $i$ with $0<i<R$,
+the probability of hitting zero before $R$ is at most $4^{-i}$.
+
+Starting at or above $R$, extinction before $t$ jumps requires
+a downcrossing from $R$ to $R-1$ followed by extinction before
+returning to $R$. There are at most $t+1$ such downcrossings
+to check, since consecutive ones require an intervening jump.
+The strong Markov property at each downcrossing therefore gives
+$\PP(T<t)\le (t+1)4^{1-R}$. Taking $t=2^R$ from all active
+at mass $N-1$ verifies \eqref{slow} for some fixed $a>0$.
+
+Now choose the last site uniformly and independently of the
+stacks. It is occupied with probability $1-1/N$, in which case
+the last avalanche starts with two actives. Hence
+\[
+ \PP(I_N=1)\ge (1-1/N)
+ \big(1-4^{-2}-(K+1)4^{1-R}\big).
+\]
+Theorem~\ref{marks} identifies this probability up to $\err$
+with $1-B_{N-1}/B_N$, proving the claimed separation.
+
+\subsection{The complete bipartite graph}
+We now verify Section~\ref{vacancy}.
+
+Let $A$ denote the number of active particles and put
+$R=\lfloor N/6\rfloor$. At mass $N-1$ or $N$, with $1\le A<R$,
+there are at least $N/2-1-A$ sleeping particles on the opposite
+side of each departure, so the upward rate is at least $A/2$
+for large $N$. The downward rate is at most $A/8$.
+The supermartingale and downcrossing proof on the complete graph
+above gives $B_{N-1}\ge e^{cN}$. It also gives probability at
+least $1-4^{-2}-(K+1)4^{1-R}$ of a long run from two actives
+at mass $N$.
+
+Write $y$ for the vacancy at mass $N-1$. Batching,
+Theorem~\ref{surv} and transitivity give a law within $\err$
+of uniform for $y$. Indeed, average the input over all graph
+automorphisms. Its endpoint law is invariant, and all the
+automorphic inputs give endpoint laws within $\err$ of one
+another. With probability $1/2+O(\err)$ the vacancy is on the
+negative side, so the last drive wakes a resident. Every jump
+from a site of sign $\chi_i$ reduces the signed particle total by
+$2\chi_i$. The final configuration is full. Consequently
+\[
+                  2\langle\chi,u_N\rangle=1-\chi_y.
+\]
+If the vacancy is on the negative side and the run is long,
+the left side of \eqref{mismatch} is
+$T_N/B_N+B_N\sqrt{N/T_N}$, since $\langle\chi,\pi\rangle=0$.
+For $T_N\ge4B_N$ the first term suffices. Otherwise the second
+term exceeds $\sqrt{NB_N}/2$. This proves the bound
+$\tfrac12(1-4^{-2})-o(1)=15/32-o(1)$.
+The discrepancy comes from amplifying a signed count of just one. The coefficient has norm $B_N\sqrt N$, exponentially large
+with a rate bounded away from zero.
+
+\section{Sufficient conditions for exponential work}\label{torproof}
+
+\begin{proof}[Proof of Corollary~\ref{known}]
+An exponentially large number of instructions in expectation at
+one mass, from even a random all-active placement independent of
+the stacks, gives \eqref{slow}. Indeed the mean number of jumps
+is $1-p$ times the mean number of instructions, by exposing
+each instruction only when used and summing expectations.
+Some deterministic placement has at least the averaged mean.
+Larger masses follow by monotonicity.
+
+On the cycle use Hoffman, Johnson and Junge
+\cite[Proposition 8.12(ii)]{HJJ} at one fixed density strictly
+between $\rc$ and the proposed lower density. For $d\ge2$ use
+Asselah, Forien and Gaudilli\`ere~\cite{AFG}. Specifically their
+high sleep rate arguments in Sections 3.3 and 4.2 verify the
+criterion of their Lemma 2.2, hence the estimate of their
+Lemma 2.1. In the proof of Lemma 2.1 in Appendix A.1, just after
+the binomial estimate, they bound the probability of at most
+$e^{a'N}$ total instructions by $O(e^{-b'N})$ uniformly for
+initial configurations of mass $\lceil\mu N\rceil$ for some
+$\mu<1$ and $a',b'>0$. This intermediate finite-torus estimate
+is what is used here. For a given $\lambda$ first use that result
+at a sufficiently large fixed $\lambda'\ge\lambda$. Couple the
+sleep marks preceding each jump by uniform random variables.
+Decreasing the sleep rate removes marks and the least fixed point
+in Lemma~\ref{transport} increases coordinatewise. This transfers
+the jump bound to $\lambda$. Choose $t_0\in(\mu,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{puncture}]
+Use the punctured-graph construction of~\cite[Section 5]{draft}.
+First stabilize off $x$, keeping arrivals at $x$. Then between
+successive departures from $x$ stabilize off $x$ again. In the
+unrestricted auxiliary chain continue the neighbor drives forever.
+After $j$ such drives let $M_j$ be the mass in $W$. Stop at
+the first $j$ with $M_j\ge n$ or with $M_j=n-1$ and the independent
+sleep mark preceding departure $j+1$ at $x$ present. This index
+equals the number of departures from $x$, since $n-M_j$ particles
+are waiting there and the mass can increase by at most one at
+a step.
+
+For the lower bound put all particles at a minimizing $x$. At deterministic
+$j$ the mass obtained by starting the auxiliary chain empty is
+stochastically bounded by $S_W$. Indeed condition on the drives
+and batch them. Adding one active per site to this input can
+only increase retained mass in stochastic order. To verify the
+order, send each extra particle to the sink by acceptable
+topplings, then stabilize the original active input on fresh tails.
+Least action bounds the legal exits by this number of extra
+particles plus the latter exits. The enlarged input has the
+stationary output by invariance. The chance of stopping before
+$j$ is therefore at most $ja_n$. Taking
+$j=\lfloor1/(2a_n)\rfloor$ gives $\E T\ge j(1-ja_n)\ge j/2$,
+which implies the first inequality even when $j=0$.
+
+For the upper bound any start of the auxiliary chain admits a
+stationary component of weight at least $1/2$ after
+$m=2\Delta N^2$ neighbor drives. Here is a filling proof.
+Route each new particle until it exits or first reaches a vertex
+not claimed by previous new particles. Leave a new active there
+as its claim. Passing a claimed vertex is legal because a resident
+remains. While a vertex $y$ is unclaimed, a full walk excursion
+from $x$ has probability at least $1/(\Delta N)$ to hit it before
+return. This follows from the escape probability formula
+$1/(\deg(x) R_{\rm eff}(x,y))$ and the simple path bound
+\cite[Chapters 9--10]{DS}. Such an excursion claims at least
+one vertex, possibly before reaching $y$. The expected number
+of drives to fill is thus at most $\Delta N^2$. Markov's inequality
+suffices for the stated $m$. Once full all old residents have
+been awakened. Route any excess to the sink, leaving one active
+per site, and stabilize on fresh stacks. Additional drives preserve
+the resulting law. The construction uses the batched legal order
+and hence proves the asserted minorization.
+
+Check for a stopping event only at the ends of successive
+$m$-step blocks in the unrestricted chain. Conditional on the
+previous checked history its probability is at least $pa_n/2$.
+Thus the mean number of departures at $x$ is at most $2m/(pa_n)$.
+As $a_n$ is the minimum over punctures, this works for every $x$.
+Summing over all vertices gives the upper bound.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cube}]
+We give the transfer to emphasize the order of limits.
+For a killed transition matrix $P_0$ let $D_J=\det(I-(P_0)_{JJ})$.
+We use the stationary determinant comparison
+of~\cite{det}. When the edges crossing a partition into blocks
+$B$ are killed, any endpoint event under the original stationary
+law has probability at most $\prod_B D_B/D_V$ times its probability
+under the product of the isolated stationary laws. The same
+comparison holds for a substochastic trace kernel. The following
+short verification records the finite input of this step.
+
+For arrow counts $A(v)$ on a killed finite host, summing
+$\PP(v=a+A(v))$ over nonnegative integer vectors $v$ gives at
+most $D_V^{-1}$, for any integer source $a$. Indeed route positive
+units, cancelling deficits, until no positive coordinate remains.
+Each next arrow is forced in every solution. A remaining deficit
+excludes solutions by summing the equations, and otherwise the
+expected count reduces to that for source zero on fresh stacks.
+For nonnegative $a$ this reduction always reaches zero. For
+source $\one$, exactly one solution has acyclic last arrows,
+namely ordinary absorption of all units. Its last arrows are
+acyclic by chronological order, and any nonempty extra balanced
+set of arrows stays within its support and forces a last-arrow
+cycle. Delete those last arrows at all sites. For each fixed
+acyclic family the residual source is its incoming count vector,
+which is nonnegative. Summing over prefix lengths and appending
+the fixed family with its product weight gives one equal to the
+expected count at zero times $D_V$, since the probability of
+acyclic arrows is the determinant by cycle inclusion-exclusion.
+
+Now sample the stationary output from two actives per site.
+Guess all cross-block incoming counts and advance those arrivals
+to time zero in each isolated block. For the realized guess this
+replays the original internal topplings and exports by abelianness.
+Within each block route excess above one first, leaving one active
+per site. All vertices have sent at least once. On fresh tails
+the remaining stabilizations are independent stationary samples
+for each fixed guess. Fix their outputs and their cross arrivals
+$h$, retaining the joint weight. The first counts $v$ necessarily
+satisfy $v=\one+h+A(v)$ and determine the guess together with
+their arrows and $h$. The last arrows of this first phase are
+acyclic within each block, since an internal arrival after a last
+departure would require another departure there. Delete these
+last arrows. For each deleted family the remaining equation has
+an integer source, so dropping all further restrictions costs at
+most $D_V^{-1}$ by the preceding count. There is no multiplicity
+from guesses since the original guess is determined. The deleted
+arrows have total allowed weight $\prod_B D_B$. Finally sum over
+$h$ and the accepted outputs. This proves the needed comparison.
+
+We first obtain an exponential upper tail in a large wired cube
+$U$ by the collar construction of~\cite{draft}. Write $M=|U|$.
+Choose a large fixed side $\ell$ and tile by disjoint full periods
+of side $\ell+1$, omitting partial periods. In each full period
+use a side-$\ell$ cell, its core of side $\ell-2w$, and the
+remaining collar of width $w=\lfloor\alpha\ell\rfloor$ for
+fixed small $\alpha>0$. Write $C,F$ for the unions of cores and
+collars, and $\Gamma=U\setminus(C\cup F)$. Trace the killed
+walk on $C\cup\Gamma$ by skipping times in $F$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(382,108)
+\footnotesize
+{\color{lake}\put(18,5){\rule{100pt}{100pt}}}
+{\color{white}\put(63,5){\rule{5pt}{100pt}}
+\put(113,5){\rule{5pt}{100pt}}\put(18,5){\rule{100pt}{5pt}}
+\put(18,55){\rule{100pt}{5pt}}}
+{\color{sky}
+\put(28,20){\rule{25pt}{25pt}}\put(78,20){\rule{25pt}{25pt}}
+\put(28,70){\rule{25pt}{25pt}}\put(78,70){\rule{25pt}{25pt}}}
+{\color{grayink}\linethickness{.25pt}\multiput(18,5)(5,0){21}{\line(0,1){100}}
+\multiput(18,5)(0,5){21}{\line(1,0){100}}}
+{\color{sky}\put(151,84){\rule{14pt}{10pt}}}
+{\color{lake}\put(151,55){\rule{14pt}{10pt}}}
+\put(151,26){\framebox(14,10){}}
+\cpl{177}{89}{Core $C$ of side $\ell-2w$}
+\cpl{177}{60}{Collar $F$ of width $w$}
+\cpl{177}{31}{Grid $\Gamma$ separating the cells}
+\end{picture}
+\caption{Four full periods of the two-dimensional partition with $\ell=9$ and $w=2$. Each square represents one site. A loop hitting both a core and the grid must cross a collar. Only such loops contribute to the logarithmic determinant cost.}\label{fig:collar}
+\end{figure}
+
+Stationary mass on $U$ is bounded stochastically above by the
+stationary mass of the trace plus $|F|$, and below by the
+stationary mass of the trace. Indeed set all sleep marks in $F$
+respectively to one or zero, using the monotonicity of exits in
+the jump equations. In the first case each collar site keeps
+one and passes all excess. In the second case first send all
+initial collar particles to the trace or the sink and then dispose
+of any excess by walking it to the sink while retaining one active
+at each trace site. Excursions use fresh directions. The same
+bounds apply in an isolated cell. Thus for its isolated traced
+core the stationary mass $Y$ is stochastically at most $S_{C_\ell}$.
+The core trace is the restriction of the global trace, since a
+walk exiting the cell must hit $\Gamma$ or die.
+
+Use the comparison on the trace with one block per core and one
+for $\Gamma$. By the Schur complement its log cost is
+\[
+   \log\frac{D_{C\cup F}D_{\Gamma\cup F}}{D_U D_F}
+                \le C_d M w^{-d}.
+\]
+Here the determinants use the original killed walk. Indeed expand
+$-\log D_J=\sum_{r\ge1}\operatorname{tr}((P_0)_{JJ}^r)/r$.
+Only loops hitting both $C$ and $\Gamma$ contribute. Such loops
+move at least $w/2$ from their root. For length $2r$ the free
+return probability with this displacement is at most
+$C_dr^{-d/2}\exp(-c_dw^2/r)$. Split at the midpoint, reverse
+the second half if needed, use the maximal Azuma estimate in
+one coordinate for the large displacement, and bound the other
+half by the free point bound $C_dr^{-d/2}$. The latter follows
+by integrating the $r$th power of
+$|d^{-1}\sum_i\cos\theta_i|$ on the Fourier torus, using quadratic
+decay near its two maxima. Odd returns vanish. Summing with
+weight $1/(2r)$ proves the bound.
+
+Fix a small $\theta>0$ and choose $\alpha$ so small, then $\ell$
+and the side of $U$ so large, that $|F|+|\Gamma|\le\theta M$.
+For $k$ full cells the cost above is at most $C_{d,\alpha}k$.
+Unless $\theta k$ or more traced cores exceed
+$(\rc+\theta)\ell^d$, the total mass, including the full collar
+and grid allowance, is at most $(\rc+3\theta)M$.
+Writing $q_\ell=\PP(S_{C_\ell}>(\rc+\theta)\ell^d)$, the upper
+tail in $U$ therefore costs at most
+\[
+              e^{C_{d,\alpha}k}\,2^k q_\ell^{\theta k}.
+\]
+By \eqref{input} fix a single sufficiently large $\ell$ to make
+this at most $e^{-k}$. Since $\ell$ is fixed this is exponentially
+small in $M$.
+
+Finally put the puncture at the origin of the torus. The vertices
+having all coordinates nonzero form one cube of side $L-1$.
+Use the determinant comparison for this cube and the remaining
+$O_d(L^{d-1})$ singletons in $W$. Delete these singletons one
+at a time. By Cramer's rule each deletion multiplies the current
+determinant by the diagonal Green entry, at most $1+N^3$ by the
+hitting time bound for the origin. Thus the log cost is $o(N)$.
+For $n\ge(\rc+\epsilon)N$ the cube must contain at least
+$(\rc+\epsilon/2)(L-1)^d$ sleepers to reach $n-1$ in $W$,
+for large $N$. Choose $3\theta<\epsilon/2$. The cube tail just
+proved gives $a_n\le e^{-cN}$. Proposition~\ref{puncture}
+proves the conclusion.
+\end{proof}
+
+\section*{Acknowledgements and funding}
+\ACKNOWLEDGMENTS\FUNDING
+
+\section*{Declaration of competing interests}
+The author holds equity in Heights Labs and in Convex Nexus
+Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI use}
+The author directed this research as part of the Math Brain
+project. OpenAI Codex assisted in developing the proofs and
+drafting the manuscript, including the comparison of departure
+fluctuations and the results on adaptive observations.
+A further Codex review checked the arguments against the
+earlier torus manuscript, developed the spatial feedback
+argument and the bipartite example, and implemented the finite
+checks. These checks do not constitute independent peer review
+or a formal verification. The author is responsible for the
+claims and for the decision to distribute this preprint.
+
+\begin{thebibliography}{99}
+\bibitem{AFG}
+A. Asselah, N. Forien and A. Gaudilli\`ere,
+\emph{The critical density for activated random walks is always
+less than 1}, \arxiv{2210.04779}.
+
+\bibitem{HJJ}
+C. Hoffman, T. Johnson and M. Junge,
+\emph{The density conjecture for activated random walk},
+\arxiv{2406.01731}.
+
+\bibitem{DS}
+D. A. Levin and Y. Peres, with contributions by E. L. Wilmer,
+\emph{Markov Chains and Mixing Times}, second edition,
+American Mathematical Society, 2017, Chapters 9--10.
+
+\bibitem{LL}
+L. Levine and F. Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+\arxiv{2110.14008}.
+
+\bibitem{LS}
+L. Levine and V. Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probability Surveys \textbf{21} (2024), 1--27.
+\href{https://doi.org/10.1214/24-PS25}{doi:10.1214/24-PS25}.
+
+\bibitem{Rolla}
+L. T. Rolla, \emph{Activated random walks on $\mathbb Z^d$},
+\arxiv{1906.05037}.
+
+\bibitem{det}
+Y. Shmalo, \emph{A determinant comparison for activated random
+walk stationary laws, with conditional incompressibility in one
+dimension and near full occupancy in all dimensions}, preprint,
+\href{https://doi.org/10.5281/zenodo.24995811}{doi:10.5281/zenodo.24995811}.
+
+\bibitem{cube}
+Y. Shmalo, \emph{The density and hockey-stick limits for activated
+random walk on lattice cubes}, preprint,
+\href{https://doi.org/10.5281/zenodo.25160335}{doi:10.5281/zenodo.25160335}.
+
+\bibitem{draft}
+Y. Shmalo, \emph{Self-organized criticality for activated random
+walk on balls and tori}, unpublished manuscript, 13 December 2026, revised version.
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+The location column links to the definition or its first use.
+Vectors of particle numbers and departure counts are columns.
+Work counts jumps, including those that wake a sleeper.
+
+\medskip
+\noindent\begin{tabular}{@{}p{.218\linewidth}p{.535\linewidth}p{.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Location\\
+\midrule
+$V,N,P,\lambda,n$ & Vertex set, graph order, walk matrix, sleep rate and particle mass.
+ & \hyperref[model]{Section~\ref*{model}}\\[5pt]
+$\eta,b,T,u,s$ & Initial state, all-active input, work, departures and stable state.
+ & \hyperref[model]{Section~\ref*{model}}\\[5pt]
+$B_n,q_\eta$ & Maximal all-active mean work and the mean from $\eta$ relative to $B_n$.
+ & \hyperref[model]{Section~\ref*{model}}\\[5pt]
+$\nu_n,K,\err$ & Endpoint law from a maximizer, cutoff $N^{12}$ and a decreasing exponential error bound.
+ & \hyperref[model]{Section~\ref*{model}}\\[5pt]
+$\pi,G$ & Stationary vector of the walk and group inverse of $I-P^{\mathrm{T}}$.
+ & \hyperref[spatial]{Section~\ref*{spatial}}\\[5pt]
+$\Sigma,X_n$ & Gaussian covariance and centered departures scaled using $B_n$.
+ & \hyperref[spatial]{Section~\ref*{spatial}}\\[5pt]
+$T_j,u_j,s_j,I_j,Y_j$ & Work, departures, endpoint, long-run bit and mark on drive $j$.
+ & \hyperref[drives]{Section~\ref*{drives}}\\[5pt]
+$J_j,E_j,Z_j$ & Independent Bernoulli, exponential and Gaussian variables.
+ & \hyperref[marks]{Theorem~\ref*{marks}}\\[5pt]
+$p,\xi_x(i)$ & Sleep probability per instruction and mark before the $i$th jump at $x$.
+ & \hyperref[route]{Appendix~\ref*{route}}\\[5pt]
+$A_r,F(r),S(r)$ & Event of reaching jump $r$, normalized expected residual work and survival probability.
+ & \hyperref[mean]{Appendix~\ref*{mean}}\\[5pt]
+$M_r,C_y$ & Directional martingale and local covariance factor.
+ & \hyperref[mart]{Appendix~\ref*{mart}}\\[5pt]
+$H,\chi$ & Null space of $\Sigma$ and bipartition sign vector when it exists.
+ & \hyperref[directions]{Section~\ref*{directions}}\\[5pt]
+$t_j,z_j,\tau$ & Relative work, self-normalized departures and stopping index.
+ & \hyperref[rules]{Section~\ref*{rules}}\\[5pt]
+$\rc$ & Critical density on the infinite lattice.
+ & \hyperref[sec:torus]{Section~\ref*{sec:torus}}\\[5pt]
+$S_W,a_n$ & Stationary mass on a punctured graph and its minimum upper tail over punctures.
+ & \hyperref[wire]{Section~\ref*{wire}}\\[5pt]
+$C_\ell,D_J$ & Wired cube of side $\ell$ and determinant for the walk killed on leaving $J$.
+ & \hyperref[cubeimp]{Section~\ref*{cubeimp}}\\
+\bottomrule
+\end{tabular}
+\end{document}
