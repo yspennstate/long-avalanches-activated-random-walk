@@ -1,5 +1,7 @@
 # Long avalanches and Gaussian fluctuations in activated random walk
 
+Zenodo: [doi:10.5281/zenodo.25627169](https://doi.org/10.5281/zenodo.25627169) (all versions).
+
 **Yitzchak Shmalo** · Preprint · December 2026
 
 [Read the paper](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Finite checks](code/check_graphs.py) · [Recorded output](code/check_graphs.txt)
